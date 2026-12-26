@@ -13,6 +13,7 @@ CustomEase.create("settleOut", "M0,0 C0.18,1.16 0.32,1 1,1");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const app = document.querySelector("#app");
+const THEME_KEY = "ke-theme";
 
 const state = {
   active: 0,
@@ -80,7 +81,13 @@ function render() {
         <a href="#record">Record</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div class="header-meta">33.4484° N · 112.0740° W</div>
+      <div class="header-end">
+        <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+          <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb"></span></span>
+          <span class="theme-toggle-label" id="themeToggleLabel">Day</span>
+        </button>
+        <div class="header-meta">33.4484° N · 112.0740° W</div>
+      </div>
     </header>
 
     <main id="main">
@@ -111,7 +118,7 @@ function render() {
       </section>
 
       <section class="works" id="works">
-        <div class="section-head" style="padding: 36px 28px 0; color: #efe6d6;">
+        <div class="section-head">
           <div>
             <p class="kicker">Project index</p>
             <h2>Five builds</h2>
@@ -647,7 +654,46 @@ function bootFromHash() {
   if (match) openCase(match[1]);
 }
 
+function currentTheme() {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+function syncThemeToggle() {
+  const toggle = document.querySelector("#themeToggle");
+  const label = document.querySelector("#themeToggleLabel");
+  if (!toggle || !label) return;
+  const dark = currentTheme() === "dark";
+  toggle.setAttribute("aria-checked", dark ? "true" : "false");
+  label.textContent = dark ? "Night" : "Day";
+}
+
+function applyTheme(theme, { persist = true } = {}) {
+  const next = theme === "dark" ? "dark" : "light";
+  if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute("content", next === "dark" ? "#171410" : "#efe6d6");
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (e) {}
+  }
+  syncThemeToggle();
+}
+
+function setupTheme() {
+  applyTheme(currentTheme(), { persist: false });
+  document.querySelector("#themeToggle")?.addEventListener("click", () => {
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key !== THEME_KEY) return;
+    applyTheme(event.newValue === "dark" ? "dark" : "light", { persist: false });
+  });
+}
+
 render();
+setupTheme();
 document.querySelector("#boot-preloader")?.remove();
 drawTicks();
 placeDialNodes();
