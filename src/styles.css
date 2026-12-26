@@ -36,7 +36,7 @@ html[data-theme="dark"] {
   --graphite: #d4c8b6;
   --ink: #efe6d6;
   --muted: #b3a696;
-  --rule: rgba(239, 230, 214, 0.14);
+  --rule: rgba(239, 230, 214, 0.16);
   --signal: #ef5c1e;
   --signal-2: #f2ad6a;
   --focus: #f2ad6a;
@@ -986,19 +986,29 @@ body.has-fine-pointer .cursor {
 
   .site-header {
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
     height: auto;
     padding: 12px 16px;
     gap: 10px;
   }
 
-  .nav {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    flex-wrap: wrap;
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
   }
 
   .header-end {
+    grid-column: 2;
+    grid-row: 1;
     gap: 10px;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 
   .header-meta {
@@ -1006,11 +1016,7 @@ body.has-fine-pointer .cursor {
   }
 
   .theme-toggle-label {
-    min-width: 0;
-  }
-
-  .brand {
-    min-width: 0;
+    min-width: 3.4em;
   }
 
   .hero,
