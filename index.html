@@ -15,14 +15,27 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#efe6d6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("ke-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+            var themeColor = document.querySelector('meta[name="theme-color"]');
+            if (themeColor) themeColor.setAttribute("content", "#171410");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <style>
       html, body { margin: 0; background: #efe6d6; color: #1b1814; }
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #171410; color: #efe6d6; }
       .skip-link { position: absolute; left: 12px; top: -48px; }
     </style>
   </head>
